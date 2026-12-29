@@ -15,6 +15,7 @@ const PERLIN_ZWRAP = 1 << PERLIN_ZWRAPB; // Number of positions to wrap along th
  */
 export default class Perlin {
     static perlin: number[] | undefined;
+    static perlinSeedVersion: number | undefined;
 
     /**
      * Generates Perlin noise at a given point.
@@ -24,7 +25,11 @@ export default class Perlin {
      * @returns The Perlin noise value at the specified point.
      */
     static noise(x: number, y: number = 0, z: number = 0): number {
-        if (this.perlin === undefined) {
+        if (
+            this.perlin === undefined ||
+            this.perlinSeedVersion !== PRNG.seedVersion
+        ) {
+            this.perlinSeedVersion = PRNG.seedVersion;
             this.perlin = new Array(PERLIN_SIZE + 1);
             for (let i = 0; i < PERLIN_SIZE + 1; i++) {
                 this.perlin[i] = PRNG.random();
