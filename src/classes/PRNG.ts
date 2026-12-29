@@ -11,6 +11,8 @@ export default class PRNG {
     /** Making sure that the PRNG is only seeded once while the App is render, as the get seed code is in the main App */
     static alreadyPopulated: boolean = false;
     static _seed: number;
+    /** Incremented every time the seed is set, so cached values derived from the PRNG can be rebuilt. */
+    static seedVersion: number = 0;
 
     /**
      * Hashes the input value for use in seeding.
@@ -57,6 +59,7 @@ export default class PRNG {
 
         this._seed = newSeed;
         this.alreadyPopulated = true;
+        this.seedVersion += 1;
 
         // Skip the first few numbers after seeding
         for (let i = 0; i < 10; i++) {
